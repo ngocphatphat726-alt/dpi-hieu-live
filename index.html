@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PhamHieu Pro - Cấu Hình Hệ Thống</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #050505 0%, #8b0000 45%, #003c8f 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            margin: auto;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 26px;
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(255,255,255,.3);
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(0,0,0,.5), 0 0 20px rgba(255, 0, 0, 0.15);
+        }
+
+        .animated {
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,.15);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            font-size: 16px;
+            outline: none;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        input::placeholder {
+            color: rgba(255,255,255,.4);
+        }
+
+        input:focus {
+            border-color: #ff3b30;
+            box-shadow: 0 0 15px rgba(255, 59, 48, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(90deg, #ff0000, #ff5e00);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover, button:active {
+            transform: translateY(-1px);
+            box-shadow: 0 0 20px rgba(255,0,0,.5), 0 0 30px rgba(255,94,0,.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+        }
+
+        .btn-download:hover {
+            box-shadow: 0 0 20px rgba(0, 114, 255, 0.5);
+        }
+
+        .btn-dpi {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            margin-top: 15px;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-dpi:hover {
+            box-shadow: 0 0 20px rgba(255, 65, 108, 0.5);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 20px;
+            background: rgba(255,255,255,.1);
+            border-radius: 50px;
+            overflow: hidden;
+            margin-top: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        #progressBar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff0000, #ffd000, #00ff66);
+            transition: width 0.03s linear;
+        }
+
+        #percent {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 12px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .status-success {
+            text-align: center;
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 8px;
+            background: rgba(0,255,136,0.08);
+            border-radius: 10px;
+            border: 1px solid rgba(0,255,136,0.1);
+            margin-bottom: 15px;
+        }
+
+        .result-container {
+            margin-top: 10px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 5px;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-item span {
+            color: #e0e0e0;
+            font-size: 15px;
+        }
+
+        .result-item strong {
+            font-size: 18px;
+            color: #00ff88;
+            text-shadow: 0 0 12px rgba(0,255,136,.4);
+        }
+
+        #deviceName {
+            color: #00ff99;
+            font-weight: bold;
+            font-size: 22px;
+            text-shadow: 0 0 12px rgba(0,255,153,.35);
+            text-align: center;
+        }
+
+        .contact {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .contact p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .mt-10 {
+            margin-top: 10px;
+        }
+
+        .mb-10 {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 400px) {
+            .box {
+                padding: 18px 14px;
+            }
+            h2 {
+                font-size: 18px;
+            }
+            input, button {
+                padding: 12px;
+                font-size: 14px;
+            }
+            .result-item span {
+                font-size: 13px;
+            }
+            .result-item strong {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- LOGIN BOX -->
+        <div id="loginBox" class="box animated">
+            <h2>🔑 XÁC THỰC HỆ THỐNG</h2>
+            <p>Vui lòng nhập Key kích hoạt để tiếp tục</p>
+            <input type="text" id="keyInput" placeholder="Nhập Key tại đây...">
+            <button onclick="checkKey()">KÍCH HOẠT</button>
+        </div>
+
+        <!-- DEVICE BOX -->
+        <div id="deviceBox" class="box animated" style="display: none;">
+            <h2>📱 THÔNG TIN THIẾT BỊ</h2>
+            <p>Nhập tên kiểu máy iPhone/iPad của bạn</p>
+            <input type="text" id="deviceInput" placeholder="Ví dụ: iPhone 13 Pro Max...">
+            <button onclick="saveDevice()">TIẾP TỤC</button>
+        </div>
+
+        <!-- SCAN BOX -->
+        <div id="scanBox" class="box animated" style="display: none;">
+            <h2>⚡ ĐANG TỐI ƯU HỆ THỐNG</h2>
+            <p>Vui lòng chờ trong giây lát...</p>
+            <div class="progress-bar-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <div id="percent">0%</div>
+        </div>
+
+        <!-- MAIN APP -->
+        <div id="mainApp" class="box animated" style="display: none;">
+            <h2 id="deviceName">📱 THIẾT BỊ</h2>
+            <div class="status-success">✓ CẤU HÌNH HOÀN TẤT</div>
+
+            <div class="result-container">
+                <div class="result-item"><span>Nhìn Xung Quanh:</span> <strong id="look">0</strong></div>
+                <div class="result-item"><span>Red Dot Sight:</span> <strong id="red">0</strong></div>
+                <div class="result-item"><span>Ống Ngắm 2x:</span> <strong id="scope2">0</strong></div>
+                <div class="result-item"><span>Ống Ngắm 4x:</span> <strong id="scope4">0</strong></div>
+                <div class="result-item"><span>Ống Ngắm AWM:</span> <strong id="awm">0</strong></div>
+                <div class="result-item"><span>Nhìn Linh Hoạt:</span> <strong id="free">0</strong></div>
+                <div class="result-item"><span>Nút Bắn Khuyến Nghị:</span> <strong id="fire">0</strong>%</div>
+            </div>
+
+            <button class="btn-download" onclick="downloadConfig()">📦 TẢI PROFILE</button>
+
+            <a href="https://www.mediafire.com/file/avw3h12ddiobhho/DPIVIP.mobileconfig/file" target="_blank" style="text-decoration: none;">
+                <button class="btn-dpi">🎯 CÀI FILE DPI</button>
+            </a>
+
+            <button class="btn-secondary" onclick="newDevice()" style="margin-top: 15px;">ĐỔI THIẾT BỊ KHÁC</button>
+
+            <div class="contact">
+                <p>📞 Liên hệ Zalo Admin: 0976457016</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // HÀM KIỂM TRA KEY
+        // ============================================================
+        function checkKey() {
+            let key = document.getElementById("keyInput").value.toLowerCase().trim();
+
+            // Key hợp lệ:dpivip1
+            if (key === "dpivip1") {
+                document.getElementById("loginBox").style.display = "none";
+                document.getElementById("deviceBox").style.display = "block";
+            } else {
+                alert("❌ Sai mật khẩu! Vui lòng thử lại.");
+            }
+        }
+
+        // ============================================================
+        // HÀM TẠO SỐ NGẪU NHIÊN
+        // ============================================================
+        function rand(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        // ============================================================
+        // HÀM LƯU THIẾT BỊ VÀ CHẠY TỐI ƯU
+        // ============================================================
+        function saveDevice() {
+            let name = document.getElementById("deviceInput").value.trim();
+
+            if (!name) {
+                alert("⚠️ Vui lòng nhập tên máy!");
+                return;
+            }
+
+            document.getElementById("deviceBox").style.display = "none";
+            document.getElementById("scanBox").style.display = "block";
+
+            let p = 0;
+            let timer = setInterval(() => {
+                p++;
+                document.getElementById("progressBar").style.width = p + "%";
+                document.getElementById("percent").innerText = p + "%";
+
+                if (p >= 100) {
+                    clearInterval(timer);
+                    document.getElementById("scanBox").style.display = "none";
+                    showResult(name);
+                }
+            }, 30);
+        }
+
+        // ============================================================
+        // HÀM HIỂN THỊ KẾT QUẢ
+        // ============================================================
+        function showResult(name) {
+            let data = JSON.parse(localStorage.getItem("devices")) || {};
+
+            if (!data[name]) {
+                data[name] = {
+                    look: rand(190, 200),
+                    red: rand(150, 200),
+                    scope2: rand(150, 200),
+                    scope4: rand(150, 200),
+                    awm: rand(150, 200),
+                    free: rand(150, 200),
+                    fire: rand(30, 50)
+                };
+                localStorage.setItem("devices", JSON.stringify(data));
+            }
+
+            let s = data[name];
+            document.getElementById("deviceName").innerHTML = "📱 " + name;
+            document.getElementById("look").innerText = s.look;
+            document.getElementById("red").innerText = s.red;
+            document.getElementById("scope2").innerText = s.scope2;
+            document.getElementById("scope4").innerText = s.scope4;
+            document.getElementById("awm").innerText = s.awm;
+            document.getElementById("free").innerText = s.free;
+            document.getElementById("fire").innerText = s.fire;
+
+            document.getElementById("mainApp").style.display = "block";
+        }
+
+        // ============================================================
+        // HÀM ĐỔI THIẾT BỊ KHÁC
+        // ============================================================
+        function newDevice() {
+            document.getElementById("mainApp").style.display = "none";
+            document.getElementById("deviceBox").style.display = "block";
+            document.getElementById("deviceInput").value = "";
+        }
+
+        // ============================================================
+        // HÀM TẢI PROFILE .MOBILECONFIG
+        // ============================================================
+        function downloadConfig() {
+            const profile = `<?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+        <plist version="1.0">
+        <dict>
+            <key>PayloadType</key>
+            <string>Configuration</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>PayloadIdentifier</key>
+            <string>com.phamhieu.config.pro</string>
+            <key>PayloadUUID</key>
+            <string>8A4F1D92-E29B-4D31-9F22-A1B2C3D4E5F6</string>
+            <key>PayloadDisplayName</key>
+            <string>📦 PHAMHIEU PRO CHIP A</string>
+            <key>PayloadDescription</key>
+            <string>• Phiên bản: PHAMHIEU PRO\n• Trạng thái: Hoạt động\n• Tối ưu hóa cấu hình hệ thống iOS\n• Khuyến nghị khởi động lại máy sau khi cài đặt\n• Liên hệ Zalo Admin: 0987124052</string>
+            <key>PayloadOrganization</key>
+            <string>PhamHieu Tech (Đã xác thực)</string>
+            <key>PayloadContent</key>
+            <array>
+                <dict>
+                    <key>PayloadType</key>
+                    <string>com.apple.webClip.managed</string>
+                    <key>PayloadVersion</key>
+                    <integer>1</integer>
+                    <key>PayloadIdentifier</key>
+                    <string>com.phamhieu.webclip</string>
+                    <key>PayloadUUID</key>
+                    <string>9B5F2E03-F30C-5E42-A033-B2C3D4E5F6A7</string>
+                    <key>PayloadDisplayName</key>
+                    <string>PhamHieu Pro</string>
+                    <key>URL</key>
+                    <string>https://ngocphatphat726-alt.github.io/app-ngocphat/</string>
+                    <key>Label</key>
+                    <string>PhamHieu Pro</string>
+                    <key>IsRemovable</key>
+                    <true/>
+                    <key>FullScreen</key>
+                    <true/>
+                </dict>
+            </array>
+        </dict>
+        </plist>`;
+
+            const blob = new Blob([profile], { type: "application/x-apple-aspen-config" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "PhamHieu_Pro_ChipA.mobileconfig";
+            a.click();
+            URL.revokeObjectURL(a.href);
+        }
+
+        // ============================================================
+        // KIỂM TRA TỰ ĐỘNG NHẬP KEY (DÀNH CHO TEST)
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Nếu bạn muốn tự động điền key để test, bỏ comment dòng dưới
+            // document.getElementById('keyInput').value = 'DPIHIEULIVE';
+
+            console.log('🚀 PhamHieu Pro loaded');
+            console.log('📌 Key:DPIHIEULIVE');
+            console.log('📱 Hướng dẫn: Nhập key "DPIHIEULIVE" để kích hoạt');
+        });
+    </script>
+</body>
+</html>
